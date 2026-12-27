@@ -52,6 +52,7 @@ class Viz {
     });
     this.pivot = -1;
     this.range = null;
+    this.group = null;
     this.stats = { cmp: 0, swap: 0, write: 0, step: 0 };
     this.setMode(this.mode);
   }
@@ -75,11 +76,25 @@ class Viz {
   }
 
   clear() {
-    for (const d of this.els) d.classList.remove('cmp', 'swap', 'write', 'pivot', 'dim');
+    for (const d of this.els) d.classList.remove('cmp', 'swap', 'write', 'pivot', 'dim', 'group');
   }
 
   apply(op) {
     switch (op.t) {
+      case 'info':
+        if (this.onInfo) this.onInfo(op.msg);
+        return false;
+      case 'group':
+        this.group = op.idx;
+        this.clear();
+        if (this.group) {
+          const s = new Set(this.group);
+          this.els.forEach((d, i) => {
+            if (s.has(i)) d.classList.add('group');
+            else d.classList.add('dim');
+          });
+        }
+        return true;
       case 'range':
         this.range = [op.l, op.r];
         this.pivot = -1;
@@ -93,13 +108,21 @@ class Viz {
       case 'fin':
         this.range = null;
         this.pivot = -1;
+        this.group = null;
         this.clear();
         this.els.forEach(d => d.classList.add('done'));
+        if (this.onInfo) this.onInfo('> SIRALAMA TAMAMLANDI');
         return false;
     }
     this.clear();
     this.stats.step++;
-    if (this.range) {
+    if (this.group) {
+      const s = new Set(this.group);
+      this.els.forEach((d, i) => {
+        if (s.has(i)) d.classList.add('group');
+        else d.classList.add('dim');
+      });
+    } else if (this.range) {
       this.els.forEach((d, i) => {
         if (i < this.range[0] || i > this.range[1]) d.classList.add('dim');
       });
@@ -190,6 +213,10 @@ const single = {
   playing: false,
 
   init() {
+    this.viz.onInfo = msg => {
+      const el = $('#algoStatus');
+      if (el) el.textContent = '> ' + msg;
+    };
     const picker = $('#algoPicker');
     Object.entries(ALGOS).forEach(([key, a]) => {
       const b = document.createElement('button');
@@ -243,11 +270,15 @@ const single = {
       row('STABLE', a.stable ? ['EVET', 'good'] : ['HAYIR', 'bad']) +
       row('IN-PLACE', a.inplace ? ['EVET', 'good'] : ['HAYIR', 'bad']);
     $('#algoCode').innerHTML = highlight(a.code);
+    const el = $('#algoStatus');
+    if (el) el.textContent = '> HAZIR';
     this.reset();
   },
 
   reset() {
     this.pause();
+    const el = $('#algoStatus');
+    if (el) el.textContent = '> HAZIR';
     this.viz.load(this.base);
     this.viz.setDuration(this.delay());
     this.runner = new Runner(this.viz, this.key);

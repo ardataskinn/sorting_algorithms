@@ -57,6 +57,35 @@ function* insertionGen(a) {
   yield { t: 'fin' };
 }
 
+function* shellGen(a) {
+  const n = a.length;
+  const gaps = [];
+  for (let g = n >> 1; g > 0; g >>= 1) gaps.push(g);
+  const seq = gaps.join(' > ');
+  for (const gap of gaps) {
+    for (let s = 0; s < gap; s++) {
+      const idx = [];
+      for (let k = s; k < n; k += gap) idx.push(k);
+      if (gap === 1) yield { t: 'info', msg: `GAP 1 (${seq}) | SON TUR: NORMAL INSERTION SORT` };
+      else yield { t: 'info', msg: `GAP ${gap} (${seq}) | GRUP ${s + 1}/${gap}: ${gap} ARALIKLI ELEMANLAR` };
+      yield { t: 'group', idx };
+      for (let i = s + gap; i < n; i += gap) {
+        let j = i;
+        while (j >= gap) {
+          yield { t: 'cmp', i: j - gap, j };
+          if (a[j - gap] > a[j]) {
+            [a[j - gap], a[j]] = [a[j], a[j - gap]];
+            yield { t: 'swap', i: j - gap, j };
+            j -= gap;
+          } else break;
+        }
+      }
+    }
+  }
+  yield { t: 'group', idx: null };
+  yield { t: 'fin' };
+}
+
 function* mergeRec(a, l, r) {
   if (l >= r) return;
   const m = (l + r) >> 1;
@@ -326,6 +355,38 @@ const ALGOS = {
             j--;
         }
         a[j + 1] = key;
+    }
+}`
+  },
+  shell: {
+    name: 'SHELL SORT',
+    tags: ['KARŞILAŞTIRMA TABANLI', 'IN-PLACE', 'UNSTABLE'],
+    desc: 'Insertion sort\'un geliştirilmiş halidir. Önce birbirinden uzak (gap kadar aralıklı) elemanları kendi aralarında sıralar, böylece küçük elemanlar tek hamlede uzağa taşınabilir. Gap her turda yarıya iner ve gap 1 olduğunda normal insertion sort yapılır, ama dizi artık neredeyse sıralı olduğu için bu tur çok hızlı geçer.',
+    steps: [
+      'Gap değerini dizi boyutunun yarısı olarak başlat.',
+      'Diziyi gap kadar aralıklı elemanlardan oluşan gruplara ayır (0, gap, 2gap... sonra 1, 1+gap...).',
+      'Her grubu kendi içinde insertion sort ile sırala, karşılaştırmalar gap kadar uzaktaki elemanlarla yapılır.',
+      'Gap değerini yarıya indir ve tekrarla.',
+      'Gap 1 olunca son kez normal insertion sort yap, dizi sıralanır.'
+    ],
+    cx: { best: ['O(n log n)', 'mid'], avg: ['~O(n^1.25)', 'mid'], worst: ['O(n^2)', 'bad'], space: ['O(1)', 'good'] },
+    stable: false,
+    inplace: true,
+    gen: shellGen,
+    code: HEAD + `void shellSort(vector<int>& a) {
+    int n = a.size();
+    for (int gap = n / 2; gap > 0; gap /= 2) {
+        for (int start = 0; start < gap; start++) {
+            for (int i = start + gap; i < n; i += gap) {
+                int temp = a[i];
+                int j = i;
+                while (j >= gap && a[j - gap] > temp) {
+                    a[j] = a[j - gap];
+                    j -= gap;
+                }
+                a[j] = temp;
+            }
+        }
     }
 }`
   },

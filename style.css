@@ -481,13 +481,27 @@ input[type=range]::-moz-range-thumb {
   bottom: calc(50% - 28px + 24px);
 }
 
-.viz .item.dim .blk { opacity: 0.3; }
+.status-banner {
+  background: var(--shadow);
+  border: 3px solid var(--border);
+  color: var(--yellow);
+  padding: 6px 12px;
+  margin-bottom: 10px;
+  font-size: 20px;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+}
+
+.viz .item.dim .blk { opacity: 0.25; }
+.viz .item.group .blk { background: #5a4cb5; border: 2px dashed var(--yellow); }
 .viz .item.done .blk { background: var(--green); }
 .viz .item.pivot .blk { background: var(--pink); }
 .viz .item.cmp .blk { background: var(--yellow); }
 .viz .item.swap .blk { background: var(--red); }
 .viz .item.write .blk { background: var(--cyan); }
 
+.viz.mode-nums .item.group .blk { border-color: var(--yellow); color: var(--yellow); }
 .viz.mode-nums .item.done .blk { background: var(--screen); border-color: var(--green); color: var(--green); }
 .viz.mode-nums .item.pivot .blk { background: var(--screen); border-color: var(--pink); color: var(--pink); }
 .viz.mode-nums .item.cmp .blk { background: var(--yellow); border-color: var(--yellow); color: var(--shadow); }
@@ -510,6 +524,7 @@ input[type=range]::-moz-range-thumb {
   vertical-align: middle;
 }
 
+.lg.group { background: #5a4cb5; border: 1px dashed var(--yellow); }
 .lg.cmp { background: var(--yellow); }
 .lg.swap { background: var(--red); }
 .lg.write { background: var(--cyan); }

@@ -36,6 +36,7 @@
 <li><a data-algo="bubble">BUBBLE SORT</a> Yan yana olan iki elemanı karşılaştırır.</li>
 <li><a data-algo="selection">SELECTION SORT</a> Dizideki en küçük elemanı başa alır.</li>
 <li><a data-algo="insertion">INSERTION SORT</a> Her elemanı kendinden önceki sıralı kısımda doğru yere yerleştirir.</li>
+<li><a data-algo="shell">SHELL SORT</a> Diziyi gap aralıklarıyla alt gruplara bölüp sıralar, gap küçülerek devam eder.</li>
 </ul>
 </div>
 <div class="box">
@@ -68,7 +69,7 @@
 <h3>A) IN-PLACE</h3>
 <p>Ekstra hafıza kullanmaz, sıralamayı orijinal dizi üzerinde yapar.</p>
 <div class="chips">
-<a data-algo="bubble">BUBBLE</a><a data-algo="selection">SELECTION</a><a data-algo="insertion">INSERTION</a><a data-algo="quick">QUICK</a><a data-algo="heap">HEAP</a>
+<a data-algo="bubble">BUBBLE</a><a data-algo="selection">SELECTION</a><a data-algo="insertion">INSERTION</a><a data-algo="shell">SHELL</a><a data-algo="quick">QUICK</a><a data-algo="heap">HEAP</a>
 </div>
 </div>
 <div class="box">
@@ -98,7 +99,7 @@
 <div class="box">
 <h3>B) UNSTABLE</h3>
 <div class="chips">
-<a data-algo="selection">SELECTION</a><a data-algo="quick">QUICK</a><a data-algo="heap">HEAP</a>
+<a data-algo="selection">SELECTION</a><a data-algo="shell">SHELL</a><a data-algo="quick">QUICK</a><a data-algo="heap">HEAP</a>
 </div>
 </div>
 </div>
@@ -148,8 +149,10 @@
 <button class="btn" id="useCustom">GİRDİYİ KULLAN</button>
 <button class="btn" id="randomBtn">RASTGELE</button>
 </div>
+<div class="status-banner" id="algoStatus">&gt; HAZIR</div>
 <div class="viz" id="vizSingle"></div>
 <div class="legend">
+<span><i class="lg group"></i>AKTİF GRUP</span>
 <span><i class="lg cmp"></i>KARŞILAŞTIRMA</span>
 <span><i class="lg swap"></i>TAKAS</span>
 <span><i class="lg write"></i>YAZMA</span>
